@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['RCcar']
+
+roboflow:
+  workspace: soeun0127
+  project: rccar-tc6na
+  version: 1
+  license: Platform Dataset License 1.0
+  url: https://universe.roboflow.com/soeun0127/rccar-tc6na/dataset/1

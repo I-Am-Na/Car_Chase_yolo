@@ -1,0 +1,2 @@
+Model,Run,GPU,Hyper Parameters,Epochs (ending),Total Training Time (s),Val mAP50,Val mAP50-95,Val Precision,Val Recall,Val F1 (max),Val F1 Confidence,Test % Correct Predictions,Test Inference Speed (ms/img),Test FPS,Test Average Confidence
+yolov8n.pt,yolov8n_default,Tesla T4,"{'epochs': 100, 'batch': 16, 'imgsz': 640, 'optimizer': 'auto', 'lr0': 0.01, 'lrf': 0.01, 'momentum': 0.937, 'weight_decay': 0.0005, 'patience': 100, 'seed': 0}",100,179.22,1.0,0.8578,0.9824,1.0,0.998,0.7608,92.31,7.25,137.9,0.7534
