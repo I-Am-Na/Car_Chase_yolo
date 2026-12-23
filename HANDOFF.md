@@ -47,17 +47,16 @@
 
 ---
 
-## 4. 현재 진행 중인 작업 (Next Step)
-- **노트북**: `train_yolo26s_benchmark_v2.ipynb` (Colab에서 4단계 하이퍼파라미터·해상도 튜닝 실험 실행 중)
-  - v2 개선사항: ① 폴리곤 라벨 파싱 수정 ② RAM 사전 로드 + 3회 중앙값 속도 측정 ③ `get_flops()`로 GFLOPs 수정 및 영문 컬럼 통일 ④ Core 9 Metrics / Extended Metrics 분리 표시 ⑤ `.svg`/`.png` 곡선 자동 출력 및 Drive 백업
-- **실행 중인 4개 실험 (`EXPERIMENTS`)**:
-  - 공통 튜닝(`OPTIMAL_TUNED`): `epochs=100, patience=30, cos_lr=True, close_mosaic=20, erasing=0.2, scale=0.6, hsv_v=0.5`
-  1. `yolo26s_base_640` (Default baseline)
-  2. `yolo26s_tuned_640` (`imgsz=640, batch=16` + `OPTIMAL_TUNED`)
-  3. `yolo26s_tuned_960` (`imgsz=960, batch=8` + `OPTIMAL_TUNED`)
-  4. `yolo26s_tuned_1280` (`imgsz=1280, batch=8` + `OPTIMAL_TUNED`)
+## 4. 2단계 v2 튜닝 검증 완료 & 최종 배포 모델 확정
+- **완료 결과 파일**: `training complete/yolo_benchmark_v2.csv`, `training complete/yolo26s_tuning_comparison.png`, `training complete/train_yolo26s_benchmark_v2.ipynb`
+- **4개 실험 결과 요약**:
+  - **`yolo26s_base_640` (최종 확정)**: `Test mAP50-95 = 0.8388` (`RCcar = 0.7821`), **`Test 100.0% (TP=26, FP=0, FN=0)`**, `20.8 GFLOPs`, `15.22 ms (65.7 FPS)`
+  - `yolo26s_tuned_640`: `Test mAP50-95 = 0.8213`, `FP=1`, `11.97 ms (83.5 FPS)`
+  - `yolo26s_tuned_960`: `Test mAP50-95 = 0.8362`, `FN=1`, `47.4 GFLOPs`, `15.40 ms (64.9 FPS)`
+  - `yolo26s_tuned_1280`: `Val RCcar mAP50-95 = 0.7733`(최고)이나 Test 과적합(`Test mAP50-95 = 0.8102`, `FN=1`, `86.0 GFLOPs`, `23.37 ms`)
+- **최종 배포 가중치**: `training complete/yolo26s_base_640_best.pt`
+- **최종 보고서 업데이트 완료**: `YOLO26s_모델_선정_보고서.md`
 
-### 이어서 할 일
-1. Colab에서 생성된 `MyDrive/car_chase_yolo/yolo_benchmark_v2.csv`와 최적 가중치(`*_best.pt`)를 로컬 `training complete/` 폴더로 가져오기.
-2. 4개 실험 결과(`base_640` vs `tuned_640` vs `tuned_960` vs `tuned_1280`) 비교 분석 후 최종 배포 모델 확정 및 `YOLO26s_모델_선정_보고서.md`에 튜닝 결과 섹션 추가.
-3. (필요 시) 실제 주행 보드/PC 환경에 맞춰 `FP16 / ONNX / TensorRT` 변환 및 추론 코드 연동.
+### 이어서 할 일 (배포 단계)
+1. 실제 주행 보드/PC 환경에 `yolo26s_base_640_best.pt` 연동 (필요 시 `FP16 / ONNX / TensorRT` 변환).
+2. 추후 주행 데이터를 500~1,000장 이상 추가 확보한 뒤 `imgsz=960~1280` 재실험 검토.
